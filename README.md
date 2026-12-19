@@ -9,11 +9,11 @@ A lightweight Mac menu bar app that shows network speed, CPU, memory, disk and c
 
 - **Light.** It uses under 0.3% of one CPU core, 0.2 mW of power and about 12 MB of memory, measured on an M4 Pro
   with a refresh every second.
-- **Private.** It runs in the macOS App Sandbox without permission to use the network, so it can't send
-  anything anywhere.
+- **Zero network calls.** It runs in the macOS App Sandbox without permission to use the network, so it can't send
+  anything anywhere. No analytics, no update checks, no account.
 - **Quiet.** It stops reading while the screen is off, the Mac is asleep or another user is active.
-- **Small.** The whole app is under 200 KB. It's around 900 lines of Swift and C with no third-party code, so you
-  can read all of it before you run it.
+- **Zero dependencies.** It uses only what comes with macOS. The whole app is under 200 KB, from around 900 lines of
+  Swift and C, so you can read all of it before you run it.
 
 ## Requirements
 
