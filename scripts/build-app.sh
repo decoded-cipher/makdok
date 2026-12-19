@@ -9,13 +9,15 @@ BUNDLE_ID="io.github.decoded-cipher.makdok"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"
 APP="dist/Makdok.app"
 
-swift build --configuration release --product Makdok
-BINARY="$(swift build --configuration release --show-bin-path)/Makdok"
+# Optimize for size. Nearly all the work happens inside macOS, so this costs no speed.
+BUILD=(swift build --configuration release --product Makdok -Xswiftc -Osize -Xcc -Oz)
+"${BUILD[@]}"
+BINARY="$("${BUILD[@]}" --show-bin-path)/Makdok"
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
 cp "$BINARY" "$APP/Contents/MacOS/Makdok"
-strip -x "$APP/Contents/MacOS/Makdok"
+strip -rSTx "$APP/Contents/MacOS/Makdok"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
