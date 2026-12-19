@@ -1,18 +1,18 @@
 # Makdok
 
-A tiny Mac menu bar app that shows network speed, CPU, memory, disk and chip temperature.
+A lightweight Mac menu bar app that shows network speed, CPU, memory, disk and chip temperature.
 
 ```
 ↑ 12K/s   29%   75%   79%   58°C
 ↓ 47K/s   CPU   MEM   SSD   TEM
 ```
 
-- **Light.** It uses about 0.2% of one CPU core, 0.2 mW of power and 12 MB of memory, measured on an M4 Pro
+- **Light.** It uses under 0.3% of one CPU core, 0.2 mW of power and about 12 MB of memory, measured on an M4 Pro
   with a refresh every second.
 - **Private.** It runs in the macOS App Sandbox without permission to use the network, so it can't send
   anything anywhere.
 - **Quiet.** It stops reading while the screen is off, the Mac is asleep or another user is active.
-- **Small.** The whole app is about 200 KB. It's around 900 lines of Swift and C with no third-party code, so you
+- **Small.** The whole app is under 200 KB. It's around 900 lines of Swift and C with no third-party code, so you
   can read all of it before you run it.
 
 ## Requirements
