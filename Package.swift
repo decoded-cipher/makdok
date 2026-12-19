@@ -7,6 +7,7 @@ let package = Package(
     targets: [
         .target(name: "CSystem"),
         .target(name: "MakdokCore", dependencies: ["CSystem"]),
-        .testTarget(name: "MakdokCoreTests", dependencies: ["MakdokCore"]),
+        .executableTarget(name: "Makdok", dependencies: ["MakdokCore"]),
+        .testTarget(name: "MakdokCoreTests", dependencies: ["MakdokCore", "Makdok"]),
     ]
 )
