@@ -1,6 +1,12 @@
-# Makdok
+<p align="center">
+  <img src="assets/icon.svg" width="128" alt="Makdok icon">
+</p>
 
-A lightweight Mac menu bar app that shows network speed, CPU, memory, disk and chip temperature at a glance.
+<h1 align="center">Makdok</h1>
+
+<p align="center">
+  A lightweight Mac menu bar app that shows network speed, CPU, memory, disk and chip temperature at a glance.
+</p>
 
 <p align="center">
   <picture>
@@ -11,7 +17,7 @@ A lightweight Mac menu bar app that shows network speed, CPU, memory, disk and c
 
 | App size | CPU | Memory | Power | Dependencies | Network calls |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| under 200 KB | under 0.3% of one core | about 12 MB | 0.2 mW | 0 | 0 |
+| under 200 KB | about 0.25% of one core | 11 to 16 MB | 0.2 mW | 0 | 0 |
 
 Measured on an M4 Pro with a refresh every second. You can [measure it yourself](#measure-it-yourself).
 
