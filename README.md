@@ -24,7 +24,22 @@ Measured on an M4 Pro with a refresh every second. You can [measure it yourself]
 
 ## Install
 
-You need a Mac with Apple silicon, macOS 14 or later, and Xcode 16 or later.
+You need a Mac with Apple silicon and macOS 14 or later.
+
+```sh
+brew install decoded-cipher/tap/makdok
+makdok
+```
+
+Homebrew builds the app on your Mac in about a minute, and `makdok` opens it. To start it with your Mac, click the
+readings and turn on **Launch at Login**.
+
+To update, run `brew upgrade makdok`, then quit Makdok from its menu and run `makdok` again.
+
+<details>
+<summary>Build it yourself instead</summary>
+
+This needs Xcode 16 or later, or its command line tools.
 
 ```sh
 git clone https://github.com/decoded-cipher/makdok.git
@@ -34,7 +49,7 @@ cp -R dist/Makdok.app /Applications/
 open /Applications/Makdok.app
 ```
 
-To start it with your Mac, click the readings and turn on **Launch at Login**.
+</details>
 
 ## The readings
 
@@ -62,8 +77,8 @@ Click the readings for more:
 
 ## Measure it yourself
 
-The repo includes a small command that shows what any running app costs, using the kernel's own counters. This one
-watches Makdok for a minute:
+The repo includes a small command that shows what any running app costs, using the kernel's own counters. Run this
+in a clone of the repo to watch Makdok for a minute:
 
 ```sh
 swift run -c release measure 60 Makdok
@@ -72,7 +87,7 @@ swift run -c release measure 60 Makdok
 To see what Makdok is allowed to do, list its permissions. The App Sandbox is the only entry:
 
 ```sh
-codesign -d --entitlements - /Applications/Makdok.app
+codesign -d --entitlements - "$(brew --prefix makdok)/Makdok.app"
 ```
 
 ## Development
@@ -95,5 +110,6 @@ Apple notarize the app.
 
 ## Uninstall
 
-Turn off **Launch at Login**, quit Makdok and delete it from Applications. Its settings are in
+Turn off **Launch at Login**, quit Makdok and run `brew uninstall makdok`. If you built it yourself, delete it from
+Applications instead. Its settings are in
 `~/Library/Containers/io.github.decoded-cipher.makdok`, which you can delete in Finder.
