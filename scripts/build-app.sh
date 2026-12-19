@@ -16,15 +16,17 @@ BUILD=(swift build --configuration release --product Makdok -Xswiftc -Osize -Xcc
 BINARY="$("${BUILD[@]}" --show-bin-path)/Makdok"
 
 rm -rf "$APP"
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BINARY" "$APP/Contents/MacOS/Makdok"
 strip -rSTx "$APP/Contents/MacOS/Makdok"
+cp assets/Makdok.icns "$APP/Contents/Resources/"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
 	<key>CFBundleExecutable</key><string>Makdok</string>
+	<key>CFBundleIconFile</key><string>Makdok</string>
 	<key>CFBundleIdentifier</key><string>$BUNDLE_ID</string>
 	<key>CFBundleName</key><string>Makdok</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
