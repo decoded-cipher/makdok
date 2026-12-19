@@ -82,6 +82,13 @@ import Testing
 }
 
 @Suite struct TimingTests {
+    @Test func noticesGaps() {
+        #expect(isGap(since: nil, now: 10, interval: 1))
+        #expect(!isGap(since: 9, now: 10, interval: 1))
+        #expect(!isGap(since: 5, now: 10, interval: 5))
+        #expect(isGap(since: 5, now: 3600, interval: 1))
+    }
+
     @Test func keepsOldValueOnlyWhileWarmingUp() {
         #expect(Reading.value(2).replacing(1) == 2)
         #expect(Reading<Int>.warmingUp.replacing(1) == 1)
