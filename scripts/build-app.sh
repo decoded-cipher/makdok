@@ -1,5 +1,6 @@
 #!/bin/bash
 # Builds, signs and packages dist/Makdok.app. Pass --zip to also make a release zip.
+# SWIFT_BUILD_FLAGS adds options to the build, such as the --disable-sandbox Homebrew needs.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -10,7 +11,7 @@ SIGN_IDENTITY="${SIGN_IDENTITY:--}"
 APP="dist/Makdok.app"
 
 # Optimize for size. Nearly all the work happens inside macOS, so this costs no speed.
-BUILD=(swift build --configuration release --product Makdok -Xswiftc -Osize -Xcc -Oz)
+BUILD=(swift build --configuration release --product Makdok -Xswiftc -Osize -Xcc -Oz ${SWIFT_BUILD_FLAGS:-})
 "${BUILD[@]}"
 BINARY="$("${BUILD[@]}" --show-bin-path)/Makdok"
 
@@ -29,8 +30,10 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 	<key>CFBundlePackageType</key><string>APPL</string>
 	<key>CFBundleShortVersionString</key><string>$VERSION</string>
 	<key>CFBundleVersion</key><string>$VERSION</string>
+	<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
 	<key>LSMinimumSystemVersion</key><string>14.0</string>
 	<key>LSUIElement</key><true/>
+	<key>NSHumanReadableCopyright</key><string>Copyright © 2026 Arjun Krishna</string>
 </dict>
 </plist>
 PLIST
