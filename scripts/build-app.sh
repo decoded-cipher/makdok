@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-VERSION="1.0.0"
+VERSION="1.0.1"
 BUNDLE_ID="io.github.decoded-cipher.makdok"
 # "-" signs for this Mac only. Set SIGN_IDENTITY to a Developer ID to share the app.
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"
